@@ -26,7 +26,11 @@ cpufb_t* cpufb_init(const char* device) {
 
 void cpufb_cleanup(cpufb_t* fb) {
     if (!fb) return;
-    /* TODO: Implement cleanup */
+    /* TODO: Implement cleanup - unmap framebuffer, close fd */
+    if (fb->buffer) {
+        /* TODO: Unmap buffer instead of free when implemented */
+        free(fb->buffer);
+    }
     free(fb);
 }
 
